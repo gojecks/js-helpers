@@ -6,8 +6,8 @@
   export default function equal(a, b) {
       if(a === b) return true;
       if (a && b && typeof a == 'object' && typeof b == 'object') {
-        // !same constructor or reference
-        if (a.constructor !== b.constructor || a !== b) return false;
+        // !same constructor
+        if (a.constructor !== b.constructor) return false;
     
         var length, i, keys;
         if (Array.isArray(a)) {
