@@ -13,7 +13,7 @@
     },
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/gojecks/js.helpers.git"
+        "url": "git+https://github.com/gojecks/js-helpers.git"
     },
     "keywords": [
         "js",
@@ -23,7 +23,7 @@
     "author": "Gojecks",
     "license": "MIT",
     "bugs": {
-        "url": "https://github.com/gojecks/js.helpers/issues"
+        "url": "https://github.com/gojecks/js-helpers/issues"
     },
-    "homepage": "https://github.com/gojecks/js.helpers#readme"
+    "homepage": "https://github.com/gojecks/js-helpers#readme"
 }
