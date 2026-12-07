@@ -26,6 +26,22 @@ jobs:
       - name: Syntax check
         run: for f in *.js fns/*.js patterns/*.js; do node --check "$f"; done
 
+      # Linux file names are case-sensitive, so every relative import must match a file exactly
+      - name: Import check
+        run: |
+          node -e '
+          const fs = require("fs"), path = require("path");
+          let bad = 0;
+          for (const f of fs.globSync("{*.js,fns/*.js,patterns/*.js}")) {
+            for (const m of fs.readFileSync(f, "utf8").matchAll(/(?:from|import)\s*["\x27](\.[^"\x27]+)["\x27]/g)) {
+              const base = path.join(path.dirname(f), m[1]);
+              if (![base, base + ".js", base + "/index.js"].some(p => fs.existsSync(p) && fs.statSync(p).isFile())) {
+                console.log(`::error file=${f}::cannot resolve ${m[1]}`); bad = 1;
+              }
+            }
+          }
+          process.exit(bad);'
+
       - name: Publish
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
