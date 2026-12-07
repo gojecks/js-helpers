@@ -1,6 +1,6 @@
 {
     "name": "@jeli/helpers",
-    "version": "0.0.2",
+    "version": "0.1.0",
     "description": "helpers and utils for javascript",
     "main": "index.js",
     "files": [

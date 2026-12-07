@@ -1,7 +1,10 @@
-# js.helpers
+# @jeli/helpers
 
-Small dependency-free helpers shared by the jeli packages (published as `@jeli/helpers`; jeli projects usually alias it
-to this folder in `jeli.json`).
+Small dependency-free helpers shared by the [jeli](https://gojecks.github.io/jeli-js/) packages.
+
+```sh
+npm install @jeli/helpers
+```
 
 ```js
 import { isarray, isobject, moveItemInArray } from '@jeli/helpers';
